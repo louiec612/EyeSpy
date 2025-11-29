@@ -1,0 +1,420 @@
+/* --- Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* Modern Font */
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #2d3748;
+}
+
+/* --- Main Card Container --- */
+.container {
+    max-width: 950px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08); /* Soft, deep shadow */
+}
+
+/* --- Header & Typography --- */
+h1 {
+    color: #1a202c;
+    font-weight: 800;
+    font-size: 28px;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+    text-align: center;
+}
+
+.container > p {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 30px;
+}
+
+/* --- Status Indicators (Pill Style) --- */
+.status {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 50px;
+    margin: 0 auto 30px auto;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.status.loading { background: #fffaf0; color: #c05621; border: 1px solid #feebc8; }
+.status.ready { background: #f0fff4; color: #2f855a; border: 1px solid #c6f6d5; }
+.status.error { background: #fff5f5; color: #c53030; border: 1px solid #fed7d7; }
+
+/* --- Upload Area --- */
+.upload-area {
+    border: 3px dashed #cbd5e0;
+    border-radius: 16px;
+    padding: 60px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: #f7fafc;
+}
+
+.upload-area:hover {
+    border-color: #667eea;
+    background: #ebf4ff;
+    transform: translateY(-2px);
+}
+
+.upload-area h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #4a5568;
+}
+
+/* --- Video Container (Preserving Logic) --- */
+.image-container {
+    position: relative;
+    /* Keeps the box tight to the video size */
+    width: fit-content; 
+    margin: 30px auto; 
+    
+    /* Limits vertical height */
+    max-height: 75vh; 
+    
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    background: #000;
+    overflow: hidden;
+    border: 4px solid #2d3748; /* Dark bezel like a monitor */
+}
+
+#uploadedVideo {
+    display: block;
+    max-width: 100%; /* Changed to 100% to fit container, container handles max width */
+    
+    /* If you want to strictly limit width to 640px even on large screens: */
+    /* max-width: 640px; */ 
+    
+    max-height: 600px;
+    width: auto;
+    height: auto;
+}
+
+#canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Controls (Buttons) --- */
+.controls-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 12px 28px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Primary Button (Start) */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(118, 75, 162, 0.6);
+}
+
+.btn-primary:disabled {
+    background: #cbd5e0;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Secondary Button (Restart) */
+.btn-secondary {
+    background: white;
+    color: #4a5568;
+    border: 2px solid #e2e8f0;
+}
+
+.btn-secondary:hover {
+    border-color: #cbd5e0;
+    background: #f7fafc;
+    color: #2d3748;
+}
+
+/* --- Helpers --- */
+.hidden { display: none !important; }
+
+.loader {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* --- Evidence Gallery (Grid Dashboard) --- */
+#evidenceSection {
+    margin-top: 50px;
+    border-top: 2px solid #edf2f7;
+    padding-top: 30px;
+}
+
+#evidenceSection h3 {
+    color: #2d3748;
+    font-size: 20px;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+#evidenceSection > p {
+    text-align: center;
+    color: #a0aec0;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.gallery-grid {
+    display: grid;
+    /* Creates a responsive grid that fills space */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 10px;
+}
+
+.evidence-card {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.evidence-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    border-color: #cbd5e0;
+}
+
+.evidence-card img {
+    width: 100%;
+    border-radius: 8px;
+    /* Red border for evidence context */
+    border: 3px solid #fc8181; 
+    margin-bottom: 12px;
+    display: block;
+    aspect-ratio: 1 / 1; /* Makes all thumbnails square */
+    object-fit: cover; /* Crops image to fill square */
+}
+
+.evidence-card p {
+    font-size: 13px;
+    color: #4a5568;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.download-link {
+    display: block;
+    width: 100%;
+    padding: 8px 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #667eea;
+    background: #ebf4ff;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.download-link:hover {
+    background: #667eea;
+    color: white;
+}
+
+/* --- Custom File Input Styling --- */
+
+/* 1. Hide the default ugly browser button */
+#videoInput {
+    display: none;
+}
+
+/* 2. Style the label to look like a button */
+.custom-file-upload {
+    display: inline-block;
+    padding: 12px 24px;
+    cursor: pointer;
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 4px 6px rgba(102, 126, 234, 0.1);
+}
+
+.custom-file-upload:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(102, 126, 234, 0.2);
+}
+
+/* 3. Style the filename text below it */
+#fileNameDisplay {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #718096;
+    font-style: italic;
+}
+
+/* --- New Log Button --- */
+.btn-logs {
+    background: white;
+    color: #c53030;
+    border: 2px solid #feb2b2;
+    transition: all 0.2s ease;
+}
+
+.btn-logs:hover {
+    background: #fff5f5;
+    border-color: #c53030;
+}
+
+/* Pulse animation when new log is added */
+@keyframes pulseRed {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.7); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(229, 62, 62, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 62, 62, 0); }
+}
+
+.pulse-animation {
+    animation: pulseRed 0.5s ease-in-out;
+}
+
+/* --- Modal Overlay Styles --- */
+.modal {
+    display: flex; /* Centers the content */
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: rgba(0,0,0,0.6); /* Black background with opacity */
+    backdrop-filter: blur(5px); /* Blur effect on background */
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal.hidden {
+    display: none !important;
+    opacity: 0;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 900px; /* Max width of the dashboard */
+    max-height: 85vh; /* Max height */
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+    padding: 20px 30px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border-radius: 16px 16px 0 0;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 20px;
+    color: #2d3748;
+}
+
+.close-modal {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: #000;
+}
+
+.modal-body {
+    padding: 30px;
+    overflow-y: auto; /* Allow scrolling inside modal */
+    background: #f7fafc;
+    border-radius: 0 0 16px 16px;
+    min-height: 200px;
+}
+
+#emptyLogMsg {
+    text-align: center;
+    color: #a0aec0;
+    margin-top: 50px;
+    font-size: 16px;
+}
+
+/* Ensure gallery grid looks good inside modal */
+.modal-body .gallery-grid {
+    margin-top: 0;
+}
